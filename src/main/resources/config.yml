@@ -1,0 +1,16 @@
+# Zielwelten, in denen Regenüberspringen-Votes aktiv sind
+# Entweder Liste 'target-worlds' verwenden (empfohlen) oder den alten Schlüssel 'target-world' für genau eine Welt.
+# Wenn beides gesetzt ist, werden alle Einträge kombiniert.
+# Beispiel:
+# target-worlds:
+#   - world
+#   - world_nether
+#   - world_the_end
+target-worlds: [world]
+# target-world: world
+
+# Verzögerung, bis nach Regenbeginn die Umfrage startet (Sekunden)
+vote-delay-seconds: 5
+
+# Erforderlicher Ja-Prozentsatz bezogen auf alle aktuell in der Welt anwesenden Spieler
+required-yes-percent: 75

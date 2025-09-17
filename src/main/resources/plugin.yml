@@ -2,3 +2,16 @@ name: BlackiiiiiRainSkipper
 version: '1.0'
 main: de.phillipunzen.blackiiiiiRainSkipper.BlackiiiiiRainSkipper
 api-version: '1.21'
+folia-supported: true
+commands:
+  brs:
+    description: Blackiiiii Rain Skipper
+    usage: "/brs <startvote|yes|no|reload>"
+    aliases: [blackrain, rainskipper]
+permissions:
+  brs.startvote:
+    description: Erlaubt /brs startvote
+    default: op
+  brs.reload:
+    description: Erlaubt /brs reload
+    default: op
