@@ -65,7 +65,7 @@ public class VoteManager {
             for (Player p : world.getPlayers()) {
                 Component prefix = Messages.prefix();
                 p.sendMessage(prefix.append(Messages.voteHeader(p, manual)));
-                Component yesBtn = Component.text(" [X] ", NamedTextColor.GREEN)
+                Component yesBtn = Component.text(" [✓] ", NamedTextColor.GREEN)
                         .hoverEvent(HoverEvent.showText(Messages.hoverYes(p)))
                         .clickEvent(ClickEvent.runCommand("/brs yes"));
                 Component noBtn = Component.text(" [X] ", NamedTextColor.RED)
