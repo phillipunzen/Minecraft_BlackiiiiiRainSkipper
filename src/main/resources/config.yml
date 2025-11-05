@@ -14,3 +14,7 @@ vote-delay-seconds: 5
 
 # Erforderlicher Ja-Prozentsatz bezogen auf alle aktuell in der Welt anwesenden Spieler
 required-yes-percent: 75
+
+# Dauer, für die Regen nach erfolgreichem Vote komplett deaktiviert ist (in Minuten)
+# Standard: 30
+no-rain-minutes: 30

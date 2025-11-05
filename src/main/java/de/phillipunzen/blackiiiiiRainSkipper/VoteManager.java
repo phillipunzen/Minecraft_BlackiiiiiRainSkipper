@@ -19,6 +19,8 @@ public class VoteManager {
         final Set<UUID> voted = new HashSet<>();
         int yes = 0;
         int no = 0;
+        long noRainUntilMillis = 0L;
+        long lastBlockedNotifyMillis = 0L;
     }
 
     private final Map<UUID, Session> perWorld = new ConcurrentHashMap<>();
@@ -53,6 +55,7 @@ public class VoteManager {
     public boolean startVoteIfNotRunning(World world, boolean manual) {
         if (!plugin.isWorldEnabled(world)) return false;
         if (!world.hasStorm()) return false;
+        if (isNoRainActive(world)) return false;
         Session s = session(world);
         if (s.voteActive) return false;
         s.voteActive = true;
@@ -87,6 +90,11 @@ public class VoteManager {
             player.sendMessage(Messages.prefix().append(Messages.notRaining(player)));
             return;
         }
+        if (isNoRainActive(world)) {
+            long remaining = getNoRainRemainingMillis(world);
+            player.sendMessage(Messages.prefix().append(Messages.rainBlockedRemaining(player, remaining)));
+            return;
+        }
         Session s = session(world);
         if (!s.voteActive) {
             player.sendMessage(Messages.prefix().append(Messages.noActiveVote(player)));
@@ -109,6 +117,11 @@ public class VoteManager {
         }
         if (!world.hasStorm()) {
             player.sendMessage(Messages.prefix().append(Messages.notRaining(player)));
+            return;
+        }
+        if (isNoRainActive(world)) {
+            long remaining = getNoRainRemainingMillis(world);
+            player.sendMessage(Messages.prefix().append(Messages.rainBlockedRemaining(player, remaining)));
             return;
         }
         Session s = session(world);
@@ -139,9 +152,13 @@ public class VoteManager {
         double neededPercent = plugin.getRequiredYesPercent() / 100.0;
         int neededYes = (int) Math.ceil(online * neededPercent);
         if (s.yes >= neededYes) {
+            long blockMillis = plugin.getNoRainMillis();
+            s.noRainUntilMillis = System.currentTimeMillis() + blockMillis;
+            s.lastBlockedNotifyMillis = 0L;
             SchedulerBridge.runAtWorld(plugin, world, () -> {
                 for (Player p : world.getPlayers()) {
                     p.sendMessage(Messages.skipReached(p));
+                    p.sendMessage(Messages.noRainActivated(p, plugin.getNoRainMinutes()));
                 }
                 world.setThundering(false);
                 world.setStorm(false);
@@ -153,5 +170,28 @@ public class VoteManager {
             s.yes = 0;
             s.no = 0;
         }
+    }
+
+    public boolean isNoRainActive(World world) {
+        Session s = session(world);
+        return System.currentTimeMillis() < s.noRainUntilMillis;
+    }
+
+    public long getNoRainRemainingMillis(World world) {
+        Session s = session(world);
+        return Math.max(0L, s.noRainUntilMillis - System.currentTimeMillis());
+    }
+
+    public void notifyRainBlocked(World world) {
+        Session s = session(world);
+        long now = System.currentTimeMillis();
+        if (now - s.lastBlockedNotifyMillis < 10_000L) return; // Throttle 10s
+        s.lastBlockedNotifyMillis = now;
+        long remaining = getNoRainRemainingMillis(world);
+        SchedulerBridge.runAtWorld(plugin, world, () -> {
+            for (Player p : world.getPlayers()) {
+                p.sendMessage(Messages.prefix().append(Messages.rainBlockedRemaining(p, remaining)));
+            }
+        });
     }
 }

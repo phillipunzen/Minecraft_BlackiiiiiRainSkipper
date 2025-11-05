@@ -14,6 +14,7 @@ public final class BlackiiiiiRainSkipper extends JavaPlugin {
     private final Set<String> targetWorldNames = new HashSet<>();
     private int voteDelaySeconds;
     private int requiredYesPercent;
+    private int noRainMinutes;
 
     @Override
     public void onEnable() {
@@ -47,6 +48,7 @@ public final class BlackiiiiiRainSkipper extends JavaPlugin {
         }
         this.voteDelaySeconds = Math.max(0, getConfig().getInt("vote-delay-seconds", 5));
         this.requiredYesPercent = Math.min(100, Math.max(1, getConfig().getInt("required-yes-percent", 75)));
+        this.noRainMinutes = Math.max(1, getConfig().getInt("no-rain-minutes", 30));
     }
 
     @Override
@@ -72,5 +74,13 @@ public final class BlackiiiiiRainSkipper extends JavaPlugin {
 
     public int getRequiredYesPercent() {
         return requiredYesPercent;
+    }
+
+    public int getNoRainMinutes() {
+        return noRainMinutes;
+    }
+
+    public long getNoRainMillis() {
+        return noRainMinutes * 60L * 1000L;
     }
 }

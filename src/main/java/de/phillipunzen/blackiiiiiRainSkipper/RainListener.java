@@ -19,6 +19,18 @@ public class RainListener implements Listener {
 
         // toWeatherState == true -> Regen startet
         if (event.toWeatherState()) {
+            // Wenn Regen global für diese Welt gesperrt ist: verhindern und informieren
+            if (plugin.getVoteManager().isNoRainActive(world)) {
+                event.setCancelled(true);
+                World w = world;
+                SchedulerBridge.runAtWorld(plugin, w, () -> {
+                    w.setThundering(false);
+                    w.setStorm(false);
+                    w.setWeatherDuration(0);
+                });
+                plugin.getVoteManager().notifyRainBlocked(world);
+                return;
+            }
             plugin.getVoteManager().onRainStarted(world);
             int delayTicks = plugin.getVoteDelaySeconds() * 20;
             SchedulerBridge.runDelayedWorld(plugin, world, delayTicks, () -> {

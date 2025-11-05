@@ -96,4 +96,18 @@ public final class Messages {
         if (de(p)) return Component.text("Config neu geladen.", NamedTextColor.GREEN);
         return Component.text("Config reloaded.", NamedTextColor.GREEN);
     }
+
+    public static Component noRainActivated(Player p, int minutes) {
+        if (de(p)) return Component.text("Regen wurde für " + minutes + " Minuten deaktiviert.", NamedTextColor.GREEN);
+        return Component.text("Rain has been disabled for " + minutes + " minutes.", NamedTextColor.GREEN);
+    }
+
+    public static Component rainBlockedRemaining(Player p, long remainingMillis) {
+        long totalSec = Math.max(0L, remainingMillis / 1000L);
+        long min = totalSec / 60L;
+        long sec = totalSec % 60L;
+        String time = String.format("%d:%02d", min, sec);
+        if (de(p)) return Component.text("Regen ist aktuell deaktiviert. Verbleibend: " + time + " Minuten.", NamedTextColor.YELLOW);
+        return Component.text("Rain is currently disabled. Remaining: " + time + ".", NamedTextColor.YELLOW);
+    }
 }

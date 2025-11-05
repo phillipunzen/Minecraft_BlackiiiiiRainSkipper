@@ -51,6 +51,11 @@ public class BrsCommand implements CommandExecutor, TabCompleter {
                     player.sendMessage(Messages.prefix().append(Messages.notRaining(player)));
                     return true;
                 }
+                if (plugin.getVoteManager().isNoRainActive(world)) {
+                    long remaining = plugin.getVoteManager().getNoRainRemainingMillis(world);
+                    player.sendMessage(Messages.prefix().append(Messages.rainBlockedRemaining(player, remaining)));
+                    return true;
+                }
                 boolean started = plugin.getVoteManager().startVoteIfNotRunning(world, true);
                 player.sendMessage(Messages.prefix().append(started ? Messages.voteStarted(player) : Messages.voteAlreadyRunning(player)));
                 return true;
