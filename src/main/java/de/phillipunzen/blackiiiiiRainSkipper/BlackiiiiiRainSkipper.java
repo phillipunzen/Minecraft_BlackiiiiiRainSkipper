@@ -26,6 +26,7 @@ public final class BlackiiiiiRainSkipper extends JavaPlugin {
 
         // Listener & Commands registrieren
         Bukkit.getPluginManager().registerEvents(new RainListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new ThunderListener(this), this);
         BrsCommand cmd = new BrsCommand(this);
         getCommand("brs").setExecutor(cmd);
         getCommand("brs").setTabCompleter(cmd);
